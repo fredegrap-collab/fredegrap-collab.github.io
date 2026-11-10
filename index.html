@@ -3,21 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Respira</title>
+<title>Respira — respiração e silêncio</title>
+<meta name="description" content="Respira é um app de respiração e silêncio, simples e calmo, para pausar no meio do dia. Disponível na Google Play.">
+<meta name="theme-color" content="#0e1722">
+<meta property="og:title" content="Respira">
+<meta property="og:description" content="Um app de respiração e silêncio, simples e calmo, para pausar no meio do dia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%239ec5e8'/%3E%3C/svg%3E">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1620;color:#e8eef5;font-family:system-ui,sans-serif;text-align:center;padding:24px}
-main{max-width:32rem}
-h1{font-weight:300;letter-spacing:.2em;margin-bottom:.5rem}
-p{line-height:1.6;opacity:.85}
-a{color:#9ec5e8}
+:root{
+  --bg:#0e1722; --bg2:#16273a; --ink:#e9f0f7; --muted:#a6b6c7;
+  --glow:#9ec5e8; --line:rgba(158,197,232,.22);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f3f6f9; --bg2:#dfe9f3; --ink:#15212e; --muted:#4d6074; --glow:#4a86b8; --line:rgba(74,134,184,.28); }
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%);
+  display:flex; flex-direction:column; align-items:center;
+  padding:0 24px;
+}
+main{flex:1; width:100%; max-width:34rem; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 0 32px}
+.orb{
+  width:150px; height:150px; border-radius:50%; margin-bottom:40px;
+  background:radial-gradient(circle at 50% 45%,var(--glow),transparent 68%);
+  box-shadow:0 0 90px 20px color-mix(in srgb,var(--glow) 35%,transparent);
+  animation:breathe 10s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.8); opacity:.7}
+  40%{transform:scale(1.08); opacity:1}
+  50%{transform:scale(1.08); opacity:1}
+}
+@media (prefers-reduced-motion: reduce){ .orb{animation:none; transform:scale(.95)} }
+h1{margin:0 0 12px; font-weight:300; font-size:2.4rem; letter-spacing:.28em; text-indent:.28em}
+.lead{margin:0 0 36px; font-size:1.1rem; line-height:1.7; color:var(--muted)}
+.cta{
+  display:inline-block; padding:14px 30px; border-radius:999px; text-decoration:none;
+  color:var(--ink); border:1px solid var(--glow); font-size:1rem; letter-spacing:.04em;
+  transition:background .3s, color .3s;
+}
+.cta:hover,.cta:focus-visible{background:var(--glow); color:var(--bg); outline:none}
+.points{list-style:none; padding:0; margin:48px 0 0; display:grid; gap:14px; color:var(--muted); line-height:1.6}
+.points li{padding-top:14px; border-top:1px solid var(--line)}
+footer{width:100%; max-width:34rem; text-align:center; padding:24px 0 32px; font-size:.9rem; color:var(--muted); border-top:1px solid var(--line)}
+footer a{color:var(--glow)}
+a:focus-visible{outline:2px solid var(--glow); outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
-<h1>Respira</h1>
-<p>Um app de respiração e silêncio, simples e calmo, para pausar no meio do dia.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.respiraapp.respira">Baixar na Google Play</a></p>
-<p><a href="https://fredegrap-collab.github.io/respira-legal/">Política de privacidade</a></p>
+  <div class="orb" aria-hidden="true"></div>
+  <h1>RESPIRA</h1>
+  <p class="lead">Um espaço de respiração e silêncio.<br>Simples e calmo, para pausar no meio do dia.</p>
+  <a class="cta" href="https://play.google.com/store/apps/details?id=com.respiraapp.respira">Baixar na Google Play</a>
+  <ul class="points">
+    <li>Uma respiração guiada, sem pressa e sem distração.</li>
+    <li>Sem placar, sem sequências, sem cobrança: você volta quando quiser.</li>
+    <li>Disponível em vários idiomas.</li>
+  </ul>
 </main>
+<footer>
+  <a href="https://fredegrap-collab.github.io/respira-legal/">Política de privacidade</a>
+</footer>
 </body>
 </html>
